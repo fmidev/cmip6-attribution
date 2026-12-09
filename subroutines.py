@@ -228,7 +228,7 @@ def read_obs_temp(input_path, fmisid, target_mon):
         print("Downloading adjusted observations...")
         filename = input_path + "input_data/HKI_T_R_ori-adj.xls"
         local_temp_ds = pd.read_excel(filename, sheet_name="HKI-Tadj", index_col=0) / 10
-        all_obs_months_adj = local_temp_ds.stack(dropna=False)
+        all_obs_months_adj = local_temp_ds.stack()
         all_obs_months_adj.index = pd.to_datetime(all_obs_months_adj.index.get_level_values(0).astype(str) + all_obs_months_adj.index.get_level_values(1), format="%Y%b")
 
         # select only 20th century observations from adjusted values
